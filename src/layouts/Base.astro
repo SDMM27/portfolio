@@ -6,6 +6,7 @@ import CommandPalette from '../components/CommandPalette.astro';
 import { useUi, languages, type Lang } from '../i18n/ui';
 import { site } from '../data/site';
 import type { Alternates } from '../lib/seo';
+import Analytics from '@vercel/analytics/astro';
 
 interface Props {
   lang: Lang;
@@ -62,6 +63,7 @@ const fontsHref =
     </main>
     <Footer lang={lang} />
     <CommandPalette lang={lang} alternates={alternates} />
+    <Analytics />
     <script>
       import { init } from '../client/main';
       init('Achievement unlocked: curious developer 🏆');
