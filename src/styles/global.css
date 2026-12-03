@@ -79,6 +79,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Very large screens (1440p and up): scale the whole rem-based layout instead of stretching it. */
+@media (min-width: 2200px) {
+  html { font-size: 112.5%; }
+}
+
 body {
   background: var(--bg);
   overflow-x: hidden;
