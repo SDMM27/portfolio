@@ -50,6 +50,10 @@ const fontsHref =
     <script is:inline>
       document.documentElement.classList.add('js');
       try {
+        if (sessionStorage.getItem('sd-seen') || matchMedia('(prefers-reduced-motion: reduce)').matches)
+          document.documentElement.classList.add('seen');
+      } catch (e) {}
+      try {
         var t = localStorage.getItem('theme');
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
       } catch (e) {}
@@ -57,6 +61,12 @@ const fontsHref =
   </head>
   <body class="min-h-screen bg-bg font-sans text-ink">
     <a href="#main" class="sr-only z-50 rounded-lg bg-accent px-4 py-3 font-medium text-accent-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">{t.skip}</a>
+    <div id="loader" aria-hidden="true">
+      <span class="loader-name">Sacha Don</span>
+      <span class="loader-count" data-count>000</span>
+      <span class="loader-bar"><i data-bar></i></span>
+    </div>
+    <div id="scroll-progress" aria-hidden="true"></div>
     <Header lang={lang} alternates={alternates} />
     <main id="main">
       <slot />

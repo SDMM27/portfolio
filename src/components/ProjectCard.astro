@@ -11,8 +11,8 @@ const { data, slug } = project;
 const t = useUi(lang).project;
 const href = projectUrl(lang, slug);
 ---
-<div class="reveal h-full" style={`--i:${index % 2}`}>
-  <article data-tilt class="tilt flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface hover:border-accent/70 hover:shadow-xl">
+<div data-scrub="card" data-dir={index % 2 ? 1 : -1} class="h-full" style={`--i:${index % 2}`}>
+  <article data-tilt data-cursor={lang === 'fr' ? 'Voir' : 'View'} class="tilt flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface hover:border-accent/70 hover:shadow-xl">
     <a href={href} tabindex="-1" aria-hidden="true" class="block p-3 pb-0">
       <ProjectDemo slug={slug} class="aspect-[16/10] w-full overflow-hidden rounded-xl bg-surface-2" />
     </a>

@@ -27,17 +27,25 @@ const contacts = [
 ---
 <Base lang={lang} title={t.siteTitle} description={t.siteDescription} alternates={alternates}>
   <section aria-label="Hero" class="mx-auto w-full max-w-6xl 2xl:max-w-7xl px-4 pt-6 sm:px-6 md:pt-10">
-    <div class="aspect-[4/1] max-h-[45vh] min-h-56 w-full overflow-hidden">
+    <div data-hero-parallax class="aspect-[4/1] max-h-[45vh] min-h-56 w-full overflow-hidden will-change-transform">
       <HeroParticles text="Sacha Don" />
     </div>
     <div class="mx-auto mt-4 flex max-w-3xl flex-col items-center gap-8 text-center md:mt-6">
-      <p class="font-display text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">{t.hero.pitch}</p>
-      <div class="flex flex-wrap justify-center gap-3">
-        <a href="#projects" class="inline-flex min-h-12 items-center gap-2 rounded-xl bg-accent px-6 text-lg font-semibold text-accent-ink transition-transform hover:-translate-y-0.5">{t.hero.ctaProjects} <span aria-hidden="true">↓</span></a>
-        <a href={site.github} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-12 items-center gap-2 rounded-xl border border-line bg-surface px-6 text-lg font-semibold text-ink transition-colors hover:border-ink">{t.hero.ctaGithub} <span aria-hidden="true">↗</span></a>
+      <p data-intro class="font-display text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">{t.hero.pitch}</p>
+      <div data-intro-fade class="flex flex-wrap justify-center gap-3">
+        <a href="#projects" data-magnetic class="inline-flex min-h-12 items-center gap-2 rounded-xl bg-accent px-6 text-lg font-semibold text-accent-ink transition-transform hover:-translate-y-0.5">{t.hero.ctaProjects} <span aria-hidden="true">↓</span></a>
+        <a href={site.github} data-magnetic target="_blank" rel="noopener noreferrer" class="inline-flex min-h-12 items-center gap-2 rounded-xl border border-line bg-surface px-6 text-lg font-semibold text-ink transition-colors hover:border-ink">{t.hero.ctaGithub} <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
+
+  <div data-marquee aria-hidden="true" class="marquee mt-16 md:mt-24">
+    <div class="marquee-track">
+      {[0, 1].map(() => (
+        <span>{[...groups.map((g) => g.label), ...featured.map((p) => p.data.title)].map((w) => <>{w}<b>✦</b></>)}</span>
+      ))}
+    </div>
+  </div>
 
   <Section id="projects" title={t.sections.featured} lead={t.sections.featuredLead}>
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -61,7 +69,7 @@ const contacts = [
   </Section>
 
   <Section id="path" title={t.sections.path}>
-    <p class="reveal -mt-2 mb-10 max-w-2xl text-lg leading-relaxed md:-mt-6">{t.path.lead}</p>
+    <p data-words class="-mt-2 mb-10 max-w-2xl text-lg leading-relaxed md:-mt-6">{t.path.lead}</p>
     <ol class="tl reveal">
       <li class="now">
         <div class="side">
