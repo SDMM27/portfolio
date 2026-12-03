@@ -104,7 +104,6 @@ function initCursor(labelDefault: string): void {
 }
 
 export function initMotion(cursorLabel: string): void {
-  const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const desk = innerWidth >= 800 && !reduce;
@@ -133,7 +132,7 @@ export function initMotion(cursorLabel: string): void {
   if (fine && !reduce) initCursor(cursorLabel);
   if (reduce) return;
 
-  const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, anchors: { offset: -72 } });
+  const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, anchors: true /* scroll-margin-top des sections gère le header */ });
   // Les zones qui défilent seules (palette de commandes) gardent leur scroll natif
   document.querySelectorAll('dialog').forEach((d) => d.setAttribute('data-lenis-prevent', ''));
 

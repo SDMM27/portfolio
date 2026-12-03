@@ -247,7 +247,7 @@ dialog.palette::backdrop { background: rgb(10 8 6 / 0.55); backdrop-filter: blur
 }
 
 header { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
-header.is-hidden { transform: translateY(-100%); }
+header.is-hidden:not(:focus-within) { transform: translateY(-100%); }
 
 /* Curseur suiveur */
 .cursor {
