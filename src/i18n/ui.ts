@@ -48,8 +48,16 @@ const fr = {
   },
   stackGroups: { ml: 'IA / ML', web: 'Web', mobile: 'Mobile', data: 'Data / Infra' },
   path: {
-    title: 'Formation Développeur IA, 2026',
-    lead: 'Je me forme au métier de développeur IA en parallèle de projets personnels que je mène jusqu’en production. La formation couvre la donnée, le machine learning, le deep learning, les LLM et le MLOps.',
+    lead: 'Trois ans de développement Salesforce et full stack, puis une spécialisation en IA : je me forme au métier de développeur IA en parallèle de projets personnels que je mène jusqu’en production.',
+    current: 'en cours',
+    training: {
+      dates: 'juil. 2026 – mars 2027',
+      role: 'Développeur en intelligence artificielle',
+      org: 'M2i · titre RNCP niv. 6 · 810 h',
+      text: 'La formation couvre la donnée, le machine learning, le deep learning, les LLM et le MLOps.',
+      note: 'Projet fil rouge : NutriScope, réalisé en binôme avec Clément Welsch.',
+      internship: 'Stage recherché : 18 janv. – 26 févr. 2027 · ouvert à un CDD ou CDI ensuite'
+    },
     modulesTitle: 'Modules',
     modules: [
       'Nettoyage de données',
@@ -63,7 +71,33 @@ const fr = {
       'Docker',
       'MLOps'
     ],
-    note: 'Projet fil rouge : NutriScope, réalisé en binôme avec Clément Welsch.'
+    jobs: [
+      {
+        dates: 'sept. 2023 – sept. 2025',
+        place: 'Lille',
+        role: 'Développeur Full Stack et Salesforce',
+        org: 'Tech-Talents',
+        results: [
+          { client: 'Accor / Adidas Arena', text: 'reprise de près d’1 million de fiches clients B2C dans un POC', tags: 'Python · pandas · CSV → Salesforce' },
+          { client: 'RC Toulon', text: 'synchronisation comptable Cegid → Salesforce automatisée', tags: 'Python' },
+          { client: 'Accor / Adidas Arena', text: 'réservation de loges B2B, synchro Salesforce, billets via l’API Ticketmaster', tags: 'Next.js · SOAP · Node.js · S3' }
+        ]
+      },
+      {
+        dates: 'avr. 2022 – août 2023',
+        place: 'Lille',
+        role: 'Développeur Salesforce',
+        org: 'Glaz Tech+Fi',
+        results: [
+          { client: '', text: 'Outil d’aide au conseil pour gestionnaires de patrimoine : vérifie la faisabilité d’un crédit et propose des produits bancaires adaptés', tags: 'Salesforce · Apex · LWC' }
+        ]
+      }
+    ],
+    educationDates: '2020 – 2023',
+    educationTitle: 'Formation initiale',
+    education: ['Licence pro Développement d’applications Web et Mobile · UPHF · 2022-23', 'DUT Informatique · IUT A Lille · 2020-22'],
+    interestsTitle: 'Hors écran',
+    interests: 'Basket, tennis, MMA, grappling, échecs, et Dostoïevski en VO. Plusieurs de mes projets sont nés de ces passions : MMAUniverse, TennisTrackin, DailyLingua.'
   },
   contact: {
     lead: 'Un projet, une question, une mission ? Pour l’instant, le plus simple est GitHub.',
@@ -136,8 +170,16 @@ const en: typeof fr = {
   },
   stackGroups: { ml: 'AI / ML', web: 'Web', mobile: 'Mobile', data: 'Data / Infra' },
   path: {
-    title: 'AI Developer training, 2026',
-    lead: 'I am training as an AI developer alongside personal projects that I take all the way to production. The program covers data, machine learning, deep learning, LLMs and MLOps.',
+    lead: 'Three years of Salesforce and full-stack development, now specialising in AI: I am training as an AI developer alongside personal projects that I take all the way to production.',
+    current: 'ongoing',
+    training: {
+      dates: 'Jul 2026 – Mar 2027',
+      role: 'AI Developer',
+      org: 'M2i · French RNCP level 6 qualification · 810 h',
+      text: 'The program covers data, machine learning, deep learning, LLMs and MLOps.',
+      note: 'Capstone project: NutriScope, built as a pair with Clément Welsch.',
+      internship: 'Looking for an internship: Jan 18 – Feb 26, 2027 · open to a fixed-term or permanent role afterwards'
+    },
     modulesTitle: 'Modules',
     modules: [
       'Data cleaning',
@@ -151,7 +193,33 @@ const en: typeof fr = {
       'Docker',
       'MLOps'
     ],
-    note: 'Capstone project: NutriScope, built as a pair with Clément Welsch.'
+    jobs: [
+      {
+        dates: 'Sep 2023 – Sep 2025',
+        place: 'Lille',
+        role: 'Full-Stack and Salesforce Developer',
+        org: 'Tech-Talents',
+        results: [
+          { client: 'Accor / Adidas Arena', text: 'migrated nearly 1 million B2C customer records in a POC', tags: 'Python · pandas · CSV → Salesforce' },
+          { client: 'RC Toulon', text: 'automated accounting sync from Cegid to Salesforce', tags: 'Python' },
+          { client: 'Accor / Adidas Arena', text: 'B2B box booking, Salesforce sync, tickets via the Ticketmaster API', tags: 'Next.js · SOAP · Node.js · S3' }
+        ]
+      },
+      {
+        dates: 'Apr 2022 – Aug 2023',
+        place: 'Lille',
+        role: 'Salesforce Developer',
+        org: 'Glaz Tech+Fi',
+        results: [
+          { client: '', text: 'Advisory tool for wealth managers: checks loan feasibility and suggests suitable banking products', tags: 'Salesforce · Apex · LWC' }
+        ]
+      }
+    ],
+    educationDates: '2020 – 2023',
+    educationTitle: 'Earlier education',
+    education: ['Professional bachelor’s in web and mobile app development · UPHF · 2022-23', 'Two-year computer science degree (DUT) · IUT A Lille · 2020-22'],
+    interestsTitle: 'Off screen',
+    interests: 'Basketball, tennis, MMA, grappling, chess, and Dostoevsky in the original Russian. Several of my projects grew out of these: MMAUniverse, TennisTrackin, DailyLingua.'
   },
   contact: {
     lead: 'A project, a question, a job? For now the easiest way is GitHub.',

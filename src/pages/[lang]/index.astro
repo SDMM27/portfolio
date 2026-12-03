@@ -61,23 +61,62 @@ const contacts = [
   </Section>
 
   <Section id="path" title={t.sections.path}>
-    <div class="reveal grid grid-cols-1 gap-8 md:grid-cols-[1fr_1.2fr]">
-      <div>
-        <p class="font-mono text-sm text-accent-2">2026</p>
-        <h3 class="mt-1 font-display text-2xl font-bold tracking-tight">{t.path.title}</h3>
-        <p class="mt-4 max-w-prose text-base leading-relaxed text-muted">{t.path.lead}</p>
-        <p class="mt-4 text-base leading-relaxed">{t.path.note}</p>
-      </div>
-      <div>
-        <h3 class="mb-4 font-mono text-xs uppercase tracking-wider text-muted">{t.path.modulesTitle}</h3>
-        <ol class="grid gap-2 sm:grid-cols-2">
-          {t.path.modules.map((m, i) => (
-            <li class="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-sm">
-              <span class="font-mono text-xs text-muted">{String(i + 1).padStart(2, '0')}</span>{m}
-            </li>
-          ))}
-        </ol>
-      </div>
+    <p class="reveal -mt-2 mb-10 max-w-2xl text-lg leading-relaxed md:-mt-6">{t.path.lead}</p>
+    <ol class="tl reveal">
+      <li class="now">
+        <div class="side">
+          <p class="font-mono text-xs uppercase tracking-wider text-muted">{t.path.training.dates}</p>
+          <span class="mt-1 inline-block rounded-full bg-accent px-2.5 py-0.5 font-mono text-[0.7rem] font-medium text-accent-ink">{t.path.current}</span>
+        </div>
+        <div>
+          <h3 class="font-display text-xl font-bold tracking-tight sm:text-2xl">{t.path.training.role}</h3>
+          <p class="mt-1 font-mono text-xs uppercase tracking-wider text-muted">{t.path.training.org}</p>
+          <p class="mt-3 max-w-prose leading-relaxed">{t.path.training.text}</p>
+          <p class="mt-3 max-w-prose rounded-r-lg border-l-[3px] border-accent-2 bg-surface-2 px-4 py-2.5 text-sm">{t.path.training.note}</p>
+          <h4 class="sr-only">{t.path.modulesTitle}</h4>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {t.path.modules.map((m) => (
+              <li class="rounded-full border border-line bg-surface-2 px-3 py-1 font-mono text-xs">{m}</li>
+            ))}
+          </ul>
+          <p class="mt-4 font-mono text-xs text-accent">{t.path.training.internship}</p>
+        </div>
+      </li>
+      {t.path.jobs.map((job) => (
+        <li>
+          <div class="side">
+            <p class="font-mono text-xs uppercase tracking-wider text-muted">{job.dates}</p>
+            <p class="font-mono text-xs uppercase tracking-wider text-muted">{job.place}</p>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold tracking-tight sm:text-2xl">{job.role}</h3>
+            <p class="mt-1 font-mono text-xs uppercase tracking-wider text-muted">{job.org}</p>
+            <ul class="res mt-3 grid max-w-prose gap-2">
+              {job.results.map((r) => (
+                <li>
+                  {r.client && <strong>{r.client}{lang === 'fr' ? ' : ' : ': '}</strong>}{r.text}{' '}
+                  <span class="font-mono text-xs text-accent-2">{r.tags}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+      <li>
+        <div class="side">
+          <p class="font-mono text-xs uppercase tracking-wider text-muted">{t.path.educationDates}</p>
+        </div>
+        <div>
+          <h3 class="font-display text-lg font-bold tracking-tight">{t.path.educationTitle}</h3>
+          <ul class="mt-2 grid gap-1 text-sm text-muted">
+            {t.path.education.map((e) => <li>{e}</li>)}
+          </ul>
+        </div>
+      </li>
+    </ol>
+    <div class="reveal mt-12 rounded-card border border-line bg-surface p-5 sm:p-6">
+      <h3 class="font-mono text-xs uppercase tracking-wider text-muted">{t.path.interestsTitle}</h3>
+      <p class="mt-2 max-w-prose leading-relaxed">{t.path.interests}</p>
     </div>
   </Section>
 
@@ -101,3 +140,27 @@ const contacts = [
     </ul>
   </Section>
 </Base>
+
+<style>
+  .tl { list-style: none; margin: 0; padding: 0 0 0 1.6rem; border-left: 2px solid var(--line); }
+  .tl > li { position: relative; padding-bottom: 2.25rem; }
+  .tl > li:last-child { padding-bottom: 0; }
+  .tl > li::before {
+    content: ''; position: absolute; left: calc(-1.6rem - 7px); top: 0.2rem;
+    width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--muted);
+  }
+  .tl > li.now::before {
+    background: var(--accent); border-color: var(--accent);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+  .side { margin-bottom: 0.5rem; }
+  .res > li { position: relative; padding-left: 1.25rem; }
+  .res > li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
+  @media (min-width: 900px) {
+    .tl { padding-left: 0; border-left: 0; }
+    .tl > li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; border-top: 1px solid var(--line); padding: 1.75rem 0; }
+    .tl > li:last-child { padding-bottom: 1.75rem; }
+    .tl > li::before { display: none; }
+    .side { margin: 0; }
+  }
+</style>
