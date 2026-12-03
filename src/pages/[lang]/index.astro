@@ -39,7 +39,7 @@ const contacts = [
     </div>
   </section>
 
-  <div data-marquee aria-hidden="true" class="marquee mt-16 md:mt-24">
+  <div data-marquee aria-hidden="true" class="marquee mt-12 md:mt-14">
     <div class="marquee-track">
       {[0, 1].map(() => (
         <span>{[...groups.map((g) => g.label), ...featured.map((p) => p.data.title)].map((w) => <>{w}<b>✦</b></>)}</span>
@@ -161,6 +161,9 @@ const contacts = [
     background: var(--accent); border-color: var(--accent);
     box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 25%, transparent);
   }
+  /* Projets remontés : leur titre flouté apparaît dès l'arrivée sur la page */
+  :global(#projects) { padding-top: 3rem; }
+  @media (min-width: 768px) { :global(#projects) { padding-top: 3.5rem; } }
   .side { margin-bottom: 0.5rem; }
   .res > li { position: relative; padding-left: 1.25rem; }
   .res > li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
