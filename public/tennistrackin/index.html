@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TennisTrackin · Démo vidéo</title>
+<meta name="description" content="TennisTrackin analyse une vidéo de match de tennis : détection des joueurs et de la balle, calibration du court et statistiques de déplacement. Démo de Sacha Don.">
+<meta property="og:title" content="TennisTrackin · Démo vidéo">
+<meta property="og:description" content="Analyse automatique d'un match de tennis à partir d'une seule vidéo.">
+<meta property="og:image" content="/tennistrackin/poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1420);--ink:light-dark(#121a2a,#eef1f6);--mut:light-dark(#5b6577,#9aa4b5);--line:light-dark(#e3e6ec,#253045);--navy:#0c1828;--acc:#ffc83c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:#fff;padding:36px 0 28px}
+header h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 14px;font-weight:800}
+header p{margin:0;max-width:62ch;color:#d5dbe6;font-size:17px}
+header .by{font-size:13px;color:#aeb7c7;margin-top:14px}
+video{display:block;width:100%;height:auto;margin:28px 0 8px;border-radius:8px;background:#000;aspect-ratio:16/9}
+section{padding:24px 0;border-bottom:1px solid var(--line)}
+h2{font-size:22px;margin:0 0 10px;font-weight:800}
+ul{margin:0;padding-left:1.2em;max-width:75ch}li+li{margin-top:8px}
+.note{color:var(--mut);font-size:14px;max-width:75ch}
+a{color:inherit}
+</style></head><body>
+<header><div class="w">
+<h1>TennisTrackin : analyser un match de tennis à partir d'une vidéo</h1>
+<p>À partir d'une vidéo filmée en fond de court, le logiciel repère les deux joueurs et la balle, calibre le court et calcule les déplacements de chaque joueur, en mètres.</p>
+<p class="by">Projet personnel de Sacha Don, développeur IA en formation chez M2i.</p>
+</div></header>
+<main class="w">
+<video controls playsinline preload="metadata" poster="/tennistrackin/poster.jpg">
+<source src="/tennistrackin/demo.mp4" type="video/mp4">
+Votre navigateur ne lit pas cette vidéo. <a href="/tennistrackin/demo.mp4">Télécharger la démo (MP4, 10 Mo)</a>.
+</video>
+<p class="note">Démo de 53 s sur deux échanges du jeu de données de recherche TenniSet.</p>
+<section>
+<h2>Ce qui tourne dans la vidéo</h2>
+<ul>
+<li><b>Joueurs</b> : détection YOLO11 et suivi, avec des identités P1/P2 stables.</li>
+<li><b>Balle</b> : réseau dédié (WASB, PyTorch) et nettoyage de la trajectoire.</li>
+<li><b>Court</b> : calibration automatique par homographie (OpenCV), pour passer des pixels aux mètres.</li>
+<li><b>Statistiques</b> : positions, distances parcourues et vitesses de chaque joueur (pandas).</li>
+</ul>
+</section>
+<section>
+<h2>La suite</h2>
+<p class="note" style="margin:0">Prochaines étapes : détecter les coups (service, coup droit, revers), puis compter les points, sur des vidéos amateurs filmées au téléphone.</p>
+</section>
+<p class="note" style="padding:20px 0 40px"><a href="/">← sacha-don.com</a></p>
+</main>
+</body></html>
