@@ -26,6 +26,14 @@ details{margin-top:22px;font-size:14px}summary{cursor:pointer;font-weight:700}
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td{padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 td.r{font-weight:800}td.V{color:#16a34a}td.D{color:var(--acc)}
 .band{background:light-dark(#f5f6f9,#151820)}
+.rg-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.rg-live{margin:0 0 18px}.rg-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:28px;align-items:start}
+@media(max-width:820px){.rg-grid{grid-template-columns:1fr}}
+.rg-panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rg-col{display:flex;flex-direction:column;gap:6px}.rg-col h4{margin:0 0 4px}
+.rg-col button{text-align:left;border-radius:8px}.rg-col button.ct.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.rg-log{font-size:13px;color:var(--mut);list-style:none;padding:0;min-height:9em}.rg-log li+li{margin-top:2px}
+.rg-form{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px;font-size:13px}.rg-form label{display:flex;flex-direction:column;gap:3px}
+.rg-form select,.rg-form input{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 footer{padding:26px 0 46px;color:var(--mut);font-size:13px}footer a{color:inherit}
 </style></head><body>
 <header><div class="w"><h1>Données combattants, prêtes pour les réseaux et l'antenne</h1>
@@ -42,10 +50,104 @@ footer{padding:26px 0 46px;color:var(--mut);font-size:13px}footer a{color:inheri
 <figure class="lt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 200" role="img" aria-label="Bandeau antenne Modibo Diakité" font-family="Overpass, Arial, sans-serif"><rect x="0" y="30" width="1600" height="140" fill="#0d0d0d"/><rect x="0" y="30" width="18" height="140" fill="#d4af37"/><text x="50" y="92" fill="#ffffff" font-size="46" font-weight="800">MODIBO DIAKITÉ</text><text x="50" y="140" fill="#a59f90" font-size="26">Fighting Beat · France</text><text x="800" y="118" fill="#d4af37" font-size="54" font-weight="800" text-anchor="end">5-0</text><text x="840" y="92" fill="#ffffff" font-size="28" font-weight="800" text-anchor="start">60 % avant la limite</text><text x="840" y="140" fill="#ffffff" font-size="28" font-weight="800" text-anchor="start">1 finition au 1er round</text><text x="1250" y="92" fill="#ffffff" font-size="28" font-weight="800" text-anchor="start">Série : 5 victoires</text></svg><figcaption><button data-dl="ares48-bandeau-b">PNG</button></figcaption></figure></div></div>
 <details><summary>Voir les combats pro utilisés</summary><div class="tw"><h4>Josh O&#x27;Connor</h4><table><tr><td class="r N">N</td><td>Fabacary Diatta</td><td>ARES 43</td><td>Nul (majoritaire)</td><td>R5 5:00</td><td>2026</td></tr><tr><td class="r V">V</td><td>Ylies Djiroun</td><td>ARES 31</td><td>TKO (coups de poing)</td><td>R2 1:12</td><td>2025</td></tr><tr><td class="r V">V</td><td>Azize Hlali</td><td>ARES 28</td><td>Soumission (étranglement arrière)</td><td>R2 3:36</td><td>2025</td></tr><tr><td class="r V">V</td><td>Ayoub Khaoua</td><td>ARES 24</td><td>Décision unanime</td><td>R3 5:00</td><td>2024</td></tr><tr><td class="r V">V</td><td>Jocimar Ferreira</td><td>Budo 64</td><td>Soumission (étranglement arrière)</td><td>R1 3:52</td><td>2024</td></tr><tr><td class="r V">V</td><td>Kenny Mokhonoana</td><td>Bellator 299</td><td>Décision unanime</td><td>R3 5:00</td><td>2023</td></tr><tr><td class="r V">V</td><td>Kieran Smith</td><td>Budo 60</td><td>TKO (coups de poing)</td><td>R1 3:14</td><td>2023</td></tr><tr><td class="r V">V</td><td>Aratz Garmendia</td><td>Budo 55</td><td>TKO</td><td>R1 3:01</td><td>2023</td></tr><tr><td class="r V">V</td><td>Tyler John Thomas</td><td>Budo 53</td><td>TKO (low kicks)</td><td>R1 2:10</td><td>2022</td></tr><tr><td class="r V">V</td><td>Emran Sakhizaada</td><td>PFL 8</td><td>Soumission (étranglement arrière)</td><td>R3 2:56</td><td>2022</td></tr><tr><td class="r V">V</td><td>Mickey Miller</td><td>Budo 47</td><td>TKO (blessure)</td><td>R1 3:02</td><td>2022</td></tr></table><h4>Modibo Diakité</h4><table><tr><td class="r V">V</td><td>Ghassen Jbalia</td><td>ARES 45</td><td>Décision unanime</td><td>R3 5:00</td><td>2026</td></tr><tr><td class="r V">V</td><td>Rayan Lessa</td><td>ARES 40</td><td>TKO (slam)</td><td>R1 4:11</td><td>2026</td></tr><tr><td class="r V">V</td><td>Anatoliy Adzhamyan</td><td>ARES 34</td><td>Soumission (étranglement arrière)</td><td>R2 3:35</td><td>2025</td></tr><tr><td class="r V">V</td><td>Ailson Famoroso Nunes</td><td>ARES 33</td><td>TKO (coups de poing)</td><td>R2 0:40</td><td>2025</td></tr><tr><td class="r V">V</td><td>Samuel Hovsepyan</td><td>ARES 29</td><td>Décision unanime</td><td>R3 5:00</td><td>2025</td></tr></table></div></details>
 </div></section>
+<section id="regie"><div class="w">
+<p class="kick">Le jour du gala</p>
+<h2>Régie stats en direct</h2>
+<p class="note">Pendant le combat, un opérateur clique les actions : le bandeau stats se met à jour en direct pour l'antenne, et le visuel d'après-combat est prêt à publier dès l'annonce du résultat. Lancez la simulation pour voir un combat fictif défiler (données inventées, accélérées, sans résultat), ou cliquez vous-même.</p>
+<div class="rg-bar"><button id="rg-sim" class="pri">▶ Simuler deux rounds (données fictives)</button><button id="rg-play">▶ Lancer le chrono</button><button id="rg-reset">Réinitialiser</button></div>
+<figure class="rg-live"><div id="rg-live"></div><figcaption><button data-dl="ares48-stats-live">Bandeau en PNG</button></figcaption></figure>
+<div class="rg-grid"><div><div id="rg-panels" class="rg-panels"></div><h4>Journal</h4><ul id="rg-log" class="rg-log"></ul></div>
+<div><h3>Visuel d'après-combat</h3><div class="rg-form">
+<label>Vainqueur<select id="rg-win"></select></label>
+<label>Méthode<select id="rg-meth"><option>KO / TKO</option><option>Soumission</option><option>Décision unanime</option><option>Décision partagée</option></select></label>
+<label>Round<select id="rg-rd"></select></label><label>Temps<input id="rg-tm" value="5:00" size="5"></label></div>
+<figure class="card"><div id="rg-post"></div><figcaption><button data-dl="ares48-apres-combat">Télécharger en PNG</button></figcaption></figure></div></div>
+</div></section>
 <section class="band"><div class="w"><h2>Et après ?</h2><ul>
 <li><b>Données combattants</b> : la collecte automatique de MMA Universe (Playwright, PostgreSQL, GitHub Actions) peut alimenter des fiches à jour pour tous les combattants de l'ARES, un classement par catégorie et ces visuels pour chaque carte.</li>
 <li><b>Billetterie</b> : relier les ventes de billets aux données fans (newsletter, réseaux) pour savoir qui vient à quel gala et mieux cibler les relances, comme je l'ai fait avec Ticketmaster et Salesforce pour l'Accor Arena.</li></ul></div></section>
 <footer><div class="w">Sources : fiches Sherdog des combattants et des événements (combats professionnels seulement), relevées le 14/12/2026. Les cartes peuvent encore changer. Taille et âge « n.c. » quand la source ne les donne pas.</div></footer>
+<script>window.FIGHT={"titre": "ARES 48", "enjeu": "Ceinture des plumes (-66 kg)", "rounds": 5, "theme": {"bg": "#0d0d0d", "acc": "#d4af37", "acc2": "#e8e1cf", "ink": "#ffffff", "mut": "#a59f90"}, "a": {"nom": "Josh O'Connor", "rec": {"V": 10, "D": 0, "N": 1}}, "b": {"nom": "Modibo Diakité", "rec": {"V": 5, "D": 0, "N": 0}}};</script>
+<script>(()=>{
+const F=window.FIGHT, T=F.theme, A=F.a, B=F.b;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEYS=[['fr','Frappe touchée'],['fl','Frappe lourde'],['td','Amenée au sol'],['sub','Tentative de soumission'],['kd','Knockdown']];
+let S, timer=null, sim=null;
+function reset(){S={round:1,clock:300,run:false,ctrl:null,a:{fr:0,fl:0,td:0,sub:0,kd:0,ct:0},b:{fr:0,fl:0,td:0,sub:0,kd:0,ct:0},log:[]};stopSim();stopClock();render();}
+const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function tick(){ if(!S.run) return; S.clock--; if(S.ctrl) S[S.ctrl].ct++;
+  if(S.clock<=0){ if(S.round<F.rounds){S.round++;S.clock=300;S.ctrl=null;S.log.unshift(`Fin du round ${S.round-1}`);} else {S.run=false;S.clock=0;S.log.unshift('Fin du temps réglementaire');} }
+  render();}
+function startClock(ms=1000){stopClock(); timer=setInterval(tick,ms);}
+function stopClock(){if(timer)clearInterval(timer);timer=null;}
+function act(side,k){S[side][k]++; const n=(side==='a'?A:B).nom.split(' ').slice(-1)[0]; S.log.unshift(`R${S.round} ${mmss(S.clock)} · ${n} : ${KEYS.find(x=>x[0]===k)[1].toLowerCase()}`); render();}
+function ctrl(side){S.ctrl=S.ctrl===side?null:side; render();}
+function bar(x,y,w,va,vb,lab){const t=va+vb||1, wa=w*va/t;
+  return `<text x="${x+w/2}" y="${y-10}" fill="${T.mut}" font-size="22" text-anchor="middle" letter-spacing="1">${lab}</text>
+  <text x="${x-16}" y="${y+22}" fill="${T.ink}" font-size="30" font-weight="800" text-anchor="end">${va}</text>
+  <text x="${x+w+16}" y="${y+22}" fill="${T.ink}" font-size="30" font-weight="800">${vb}</text>
+  <rect x="${x}" y="${y}" width="${w}" height="28" rx="4" fill="${T.mut}" fill-opacity=".25"/>
+  ${va+vb?`<rect x="${x}" y="${y}" width="${wa}" height="28" rx="4" fill="${T.acc}"/><rect x="${x+wa}" y="${y}" width="${w-wa}" height="28" rx="4" fill="${T.acc2}"/>`:''}`;}
+function liveSvg(){const W=1600,H=330, sa=S.a, sb=S.b;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="Overpass, Arial, sans-serif" role="img" aria-label="Bandeau stats en direct">
+  <rect width="${W}" height="${H}" fill="${T.bg}"/><rect width="${W}" height="10" fill="${T.acc}"/>
+  <text x="50" y="80" fill="${T.ink}" font-size="44" font-weight="800">${esc(A.nom.toUpperCase())}</text>
+  <text x="${W-50}" y="80" fill="${T.ink}" font-size="44" font-weight="800" text-anchor="end">${esc(B.nom.toUpperCase())}</text>
+  <rect x="${W/2-120}" y="34" width="240" height="64" rx="8" fill="${T.acc}"/>
+  <text x="${W/2}" y="78" fill="${T.bg}" font-size="34" font-weight="800" text-anchor="middle">R${S.round} · ${mmss(S.clock)}</text>
+  <text x="50" y="118" fill="${T.mut}" font-size="22">${S.ctrl==='a'?'● EN CONTRÔLE':''}</text>
+  <text x="${W-50}" y="118" fill="${T.mut}" font-size="22" text-anchor="end">${S.ctrl==='b'?'EN CONTRÔLE ●':''}</text>
+  ${bar(110,175,560,sa.fr+sa.fl,sb.fr+sb.fl,'FRAPPES TOUCHÉES')}
+  ${bar(930,175,560,sa.td,sb.td,'AMENÉES AU SOL')}
+  ${bar(110,265,560,sa.ct,sb.ct,'CONTRÔLE (SECONDES)')}
+  ${bar(930,265,560,sa.sub+sa.kd,sb.sub+sb.kd,'KNOCKDOWNS + SOUMISSIONS TENTÉES')}
+  </svg>`;}
+function rec(r,win){const o={...r}; if(win===true)o.V++; else if(win===false)o.D++; else o.N++; return `${o.V}-${o.D}${o.N?'-'+o.N:''}`;}
+function postSvg(){const w=$('#rg-win').value, m=$('#rg-meth').value, r=$('#rg-rd').value, t=$('#rg-tm').value||'5:00';
+  const W=1080,H=1350, win=w==='a'?A:w==='b'?B:null, los=w==='a'?B:w==='b'?A:null, sa=S.a, sb=S.b;
+  const titre = win? win.nom.split(' ').slice(-1)[0].toUpperCase() : (w==='d'?'MATCH NUL':'À VENIR');
+  const fsz=Math.min(150, Math.floor(900/(0.72*titre.length)));
+  const cur=r=>`${r.V}-${r.D}${r.N?'-'+r.N:''}`; const ra=!w?cur(A.rec):w==='d'?rec(A.rec,null):rec(A.rec,w==='a'), rb=!w?cur(B.rec):w==='d'?rec(B.rec,null):rec(B.rec,w==='b');
+  const lines=[['Frappes touchées',sa.fr+sa.fl,sb.fr+sb.fl],['Frappes lourdes',sa.fl,sb.fl],['Amenées au sol',sa.td,sb.td],['Contrôle',mmss(sa.ct),mmss(sb.ct)],['Knockdowns',sa.kd,sb.kd],['Soumissions tentées',sa.sub,sb.sub]];
+  let y=790, rows='';
+  for(const [l,va,vb] of lines){rows+=`<line x1="60" y1="${y-50}" x2="${W-60}" y2="${y-50}" stroke="${T.mut}" stroke-opacity=".25"/><text x="60" y="${y}" fill="${T.ink}" font-size="34" font-weight="800">${va}</text><text x="${W-60}" y="${y}" fill="${T.ink}" font-size="34" font-weight="800" text-anchor="end">${vb}</text><text x="${W/2}" y="${y-4}" fill="${T.mut}" font-size="22" text-anchor="middle" letter-spacing="1">${l.toUpperCase()}</text>`; y+=86;}
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="Overpass, Arial, sans-serif" role="img" aria-label="Visuel d'après-combat">
+  <rect width="${W}" height="${H}" fill="${T.bg}"/><rect width="${W}" height="14" fill="${T.acc}"/>
+  <text x="60" y="100" fill="${T.acc}" font-size="34" font-weight="800" letter-spacing="4">${esc(F.titre.toUpperCase())}</text>
+  <text x="${W-60}" y="100" fill="${T.ink}" font-size="26" font-weight="700" text-anchor="end">${esc(F.enjeu.toUpperCase())}</text>
+  <text x="${W/2}" y="250" fill="${T.mut}" font-size="36" font-weight="700" text-anchor="middle" letter-spacing="6">${win?'VICTOIRE':'RÉSULTAT'}</text>
+  <text x="${W/2}" y="${250+fsz}" fill="${T.ink}" font-size="${fsz}" font-weight="800" text-anchor="middle">${esc(titre)}</text>
+  ${w?`<text x="${W/2}" y="${310+fsz}" fill="${T.acc}" font-size="40" font-weight="800" text-anchor="middle">${esc(m.toUpperCase())} · R${esc(r)} · ${esc(t)}</text>`:''}
+  ${los?`<text x="${W/2}" y="${370+fsz}" fill="${T.mut}" font-size="30" text-anchor="middle">contre ${esc(los.nom)}</text>`:''}
+  <text x="60" y="610" fill="${T.mut}" font-size="26">${esc(A.nom)}</text><text x="${W-60}" y="610" fill="${T.mut}" font-size="26" text-anchor="end">${esc(B.nom)}</text>
+  <text x="60" y="660" fill="${T.acc}" font-size="40" font-weight="800">${ra}</text><text x="${W-60}" y="660" fill="${T.acc}" font-size="40" font-weight="800" text-anchor="end">${rb}</text>
+  <text x="${W/2}" y="655" fill="${T.mut}" font-size="22" text-anchor="middle">${w?'NOUVEAU BILAN':'BILAN'}</text>
+  ${rows}
+  <text x="60" y="${H-30}" fill="${T.mut}" font-size="19">Stats saisies en direct depuis la régie · Démo de Sacha Don, non officielle · sacha-don.com</text></svg>`;}
+function render(){ $('#rg-live').innerHTML=liveSvg(); $('#rg-post').innerHTML=postSvg();
+  $('#rg-play').textContent=S.run?'⏸ Pause':'▶ Lancer le chrono';
+  ['a','b'].forEach(s=>{$('#rg-ct-'+s).classList.toggle('on',S.ctrl===s);});
+  $('#rg-log').innerHTML=S.log.slice(0,8).map(l=>`<li>${esc(l)}</li>`).join('');}
+function panel(side,f){return `<div class="rg-col"><h4>${esc(f.nom)}</h4>${KEYS.map(([k,l])=>`<button data-s="${side}" data-k="${k}">+ ${l}</button>`).join('')}<button id="rg-ct-${side}" class="ct" data-ct="${side}">Contrôle au sol / cage</button></div>`;}
+function stopSim(){if(sim){clearInterval(sim);sim=null;}}
+function simulate(){reset(); S.run=true; S.log.unshift('Simulation : combat fictif, accéléré, sans résultat'); startClock(20);
+  let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  sim=setInterval(()=>{ if(S.round>2||!S.run){if(S.round>2){S.round=2;S.clock=0;S.ctrl=null;}S.run=false;stopClock();stopSim();S.log.unshift('Fin de la simulation : choisissez un résultat pour le visuel');render();return;}
+    if(S.ctrl&&rnd()<.22){S.ctrl=null;render();return;} const side=rnd()<.5?'a':'b', x=rnd();
+    if(x<.5) act(side,'fr'); else if(x<.62) act(side,'fl'); else if(x<.72) act(side,'td'), S.ctrl=side; else if(x<.76) act(side,'sub'); else if(x<.775) act(side,'kd'); else if(x<.85) {S.ctrl=null;render();} },180);}
+function init(){ $('#rg-panels').innerHTML=panel('a',A)+panel('b',B);
+  $('#rg-win').innerHTML=`<option value="">À choisir</option><option value="a">${esc(A.nom)}</option><option value="b">${esc(B.nom)}</option><option value="d">Match nul</option>`;
+  $('#rg-rd').innerHTML=Array.from({length:F.rounds},(_,i)=>`<option>${i+1}</option>`).join('');
+  document.querySelectorAll('#rg-panels button[data-k]').forEach(b=>b.onclick=()=>act(b.dataset.s,b.dataset.k));
+  document.querySelectorAll('#rg-panels button[data-ct]').forEach(b=>b.onclick=()=>ctrl(b.dataset.ct));
+  $('#rg-play').onclick=()=>{stopSim(); S.run=!S.run; S.run?startClock(1000):stopClock(); render();};
+  $('#rg-sim').onclick=simulate; $('#rg-reset').onclick=reset;
+  ['#rg-win','#rg-meth','#rg-rd','#rg-tm'].forEach(s=>$(s).addEventListener('input',()=>{$('#rg-post').innerHTML=postSvg();}));
+  reset();}
+init();
+})();
+</script>
 <script>
 document.querySelectorAll('button[data-dl]').forEach(b=>b.addEventListener('click',()=>{
  const svg=b.closest('figure').querySelector('svg'); const vb=svg.viewBox.baseVal;
