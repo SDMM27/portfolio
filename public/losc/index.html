@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOSC · Affluence et prévision</title>
+<meta name="claude:search" content="Mini tableau de bord sur l'affluence du LOSC à domicile en Ligue 1, construit à partir de données publiques. Il montre chaque match des deux dernières saisons, la place du club parmi les stades de Ligue 1 et une prévision simple d'affluence pour les prochains matchs. Démo de candidature, style rapport de données sobre en rouge et bleu nuit.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1420);--ink:light-dark(#121a2a,#eef1f6);--mut:light-dark(#5b6577,#9aa4b5);--line:light-dark(#e3e6ec,#253045);--red:light-dark(#c8102e,#ff4d5e);--navy:light-dark(#14213d,#0a1222);--soft:light-dark(#c9cfda,#3a4659);--band:light-dark(#f4f5f8,#141c2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:#fff;padding:36px 0 28px}
+header h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 14px;font-weight:800;max-width:22ch}
+header p{margin:0;max-width:62ch;color:#d5dbe6;font-size:17px}
+header .by{font-size:13px;color:#aeb7c7;margin-top:14px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;margin-top:26px;border-top:1px solid #2c3a57}
+.k div{padding:16px 16px 0 0}
+.k b{display:block;font-size:clamp(28px,3.4vw,38px);font-weight:800;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+.k span{font-size:13px;color:#aeb7c7}.k i{font-style:normal;color:#7ee2a8}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+h2{font-size:24px;line-height:1.15;margin:0 0 6px;font-weight:800}
+.note{color:var(--mut);font-size:14px;margin:0 0 16px;max-width:75ch}
+.leg{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mut);margin-bottom:8px}
+.leg span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;background:var(--c);border-radius:2px}
+.leg .dot::before{border-radius:50%;width:9px;height:9px}
+.leg .cap::before{height:0;border-top:2px dashed var(--mut);background:none;width:16px}
+.chart{position:relative}
+svg{display:block;width:100%;overflow:visible}
+svg text{font:13px Overpass,system-ui,sans-serif;fill:var(--mut)}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.15);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.45;white-space:nowrap;display:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px}
+.bars{display:grid;gap:5px;font-size:13px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:8px}
+.bar .t{position:relative;height:18px}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--soft);border-radius:2px}
+.bar .t em{position:absolute;top:0;font-style:normal;white-space:nowrap;padding-left:6px;color:var(--mut);font-variant-numeric:tabular-nums}
+.bar.me{font-weight:800}.bar.me .t i{background:var(--red)}.bar.me .t em{color:var(--ink)}
+.coef{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 16px}
+.coef div{border-top:3px solid var(--line);padding-top:8px}
+.coef div.a{border-color:var(--red)}
+.coef b{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.coef span{font-size:13px;color:var(--mut)}
+@media(max-width:520px){.coef{grid-template-columns:1fr}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--mut);font-weight:600}.n{text-align:right}
+td em{font-style:normal;font-size:12px;color:var(--red);border:1px solid currentColor;border-radius:99px;padding:0 7px;margin-left:6px}
+tr.on td{background:var(--band)}tr.on td:last-child{color:var(--red);font-weight:800}
+ul{margin:0;padding-left:1.2em;max-width:75ch}li+li{margin-top:8px}
+.band{background:var(--band);border-bottom:0}
+details{font-size:13px;color:var(--mut);padding:24px 0 40px}details summary{cursor:pointer;font-weight:600;color:var(--ink)}details a{color:inherit}
+</style></head><body>
+<header><div class="w">
+<h1>Affluence au LOSC : les grandes affiches font le plein</h1>
+<p>En 2025-26, le LOSC a réuni en moyenne 43 092 spectateurs par match de Ligue 1 à domicile. Une affiche (PSG, OM, OL ou Lens) en attire environ 5 420 de plus. Un petit modèle prévoit l'affluence des prochains matchs.</p>
+<div class="k">
+<div><b>43 092</b><span>spectateurs en moyenne en 2025-26, <i>+1,6 %</i> sur un an</span></div>
+<div><b>85,9 %</b><span>de remplissage (50 186 places)</span></div>
+<div><b>48 491</b><span>record sur deux saisons, contre Lens le 04/04/2026</span></div>
+<div><b>4<sup>e</sup></b><span>affluence de Ligue 1 en 2024-25, sur 18 clubs</span></div>
+</div>
+<p class="by">Mini-démo de Sacha Don, à partir de données publiques. Projet personnel, sans lien avec le club.</p>
+</div></header>
+
+<main class="w">
+<section>
+<h2>Chaque match à domicile depuis août 2024</h2>
+<p class="note">Les grosses affiches et la fin de saison approchent la capacité du stade. Contre des adversaires moins attendus, avant le sprint final, il reste parfois plus de 13 000 places libres. Le point montre l'estimation du modèle, calculée sans connaître le match.</p>
+<div class="leg"><span style="--c:var(--red)">Affiche</span><span style="--c:var(--soft)">Autre match</span><span class="dot" style="--c:var(--ink)">Estimation du modèle</span><span class="cap">Capacité</span></div>
+<div class="chart" id="c1"><svg id="s1" role="img" aria-label="Affluence de chaque match du LOSC à domicile en Ligue 1 sur les saisons 2024-25 et 2025-26"></svg><div class="tip" id="tip"></div></div>
+</section>
+
+<section class="two">
+<div>
+<h2>4<sup>e</sup> affluence de Ligue 1</h2>
+<p class="note">Affluence moyenne par club et taux de remplissage, saison 2024-25.</p>
+<div class="bars" id="bars"></div>
+</div>
+<div>
+<h2>Une prévision simple, testée honnêtement</h2>
+<p class="note">Régression linéaire apprise sur les 34 matchs à domicile des deux dernières saisons. Elle ne regarde que deux choses : l'adversaire est-il une affiche, et le match a-t-il lieu en avril ou en mai ?</p>
+<div class="coef">
+<div><b>40 780</b><span>match classique, de base</span></div>
+<div class="a"><b>+5 420</b><span>si l'adversaire est une affiche</span></div>
+<div class="a"><b>+3 370</b><span>en avril ou en mai</span></div>
+</div>
+<p>Testé match par match sans le voir, le modèle se trompe en moyenne de <b>2 180</b> spectateurs, contre 3 230 en prenant simplement la moyenne : <b>32 % d'erreur en moins</b>.</p>
+<p class="note">C'est un point de départ, pas un outil de pilotage : il ignore le prix des places, le rythme des ventes, la météo, le classement, les matchs européens et les horaires TV.</p>
+</div>
+</section>
+
+<section>
+<h2>Prochains matchs à domicile : affluence attendue</h2>
+<p class="note">Calendrier 2026-27 indicatif, à confirmer par la LFP. La fourchette couvre 80 % des écarts observés sur les deux dernières saisons. En surligné, les matchs pendant le stage proposé (18 janvier au 26 février 2027).</p>
+<div class="scroll"><table>
+<thead><tr><th>Date</th><th>Adversaire</th><th class="n">Estimation</th><th class="n">Fourchette</th><th>Pendant le stage</th></tr></thead>
+<tbody><tr class=''><td>03/01/2027</td><td>Strasbourg</td><td class=n><b>40 800</b></td><td class=n>38 100 – 44 100</td><td></td></tr><tr class='on'><td>23/01/2027</td><td>Paris FC</td><td class=n><b>40 800</b></td><td class=n>38 100 – 44 100</td><td>oui</td></tr><tr class='on'><td>13/02/2027</td><td>Nice</td><td class=n><b>40 800</b></td><td class=n>38 100 – 44 100</td><td>oui</td></tr><tr class='on'><td>20/02/2027</td><td>Lorient</td><td class=n><b>40 800</b></td><td class=n>38 100 – 44 100</td><td>oui</td></tr><tr class=''><td>06/03/2027</td><td>Marseille <em>affiche</em></td><td class=n><b>46 200</b></td><td class=n>43 500 – 49 500</td><td></td></tr><tr class=''><td>03/04/2027</td><td>Rennes</td><td class=n><b>44 200</b></td><td class=n>41 400 – 47 500</td><td></td></tr><tr class=''><td>10/04/2027</td><td>Toulouse</td><td class=n><b>44 200</b></td><td class=n>41 400 – 47 500</td><td></td></tr></tbody></table></div>
+</section>
+
+<section class="band" style="margin:0 -20px;padding:34px 20px">
+<h2>Ce que je ferais avec les données du club</h2>
+<ul>
+<li>Relier billetterie et CRM pour suivre ventes, abonnés et présence réelle, match par match, comme je l'ai fait pour l'Accor Arena (Ticketmaster et Salesforce).</li>
+<li>Enrichir le modèle avec le prix des places, le rythme des ventes, l'horaire et le classement, pour prévoir l'affluence plusieurs semaines avant le match.</li>
+<li>Repérer tôt les matchs à risque et cibler les relances (supporters occasionnels, anciens abonnés, groupes) au bon moment.</li>
+</ul>
+</section>
+
+<details>
+<summary>Sources et méthode</summary>
+<p>Affluences 2024-25 match par match : <a href="https://fbref.com/en/squads/cb188c0c/2024-2025/matchlogs/c13/schedule/Lille-Scores-and-Fixtures-Ligue-1">FBref</a>, recoupées avec <a href="https://en.wikipedia.org/wiki/2024%E2%80%9325_Lille_OSC_season">Wikipédia</a>. 2025-26 : <a href="https://en.wikipedia.org/wiki/2025%E2%80%9326_Lille_OSC_season">Wikipédia</a>, adversaires des derniers matchs vérifiés sur maxifoot.fr et ESPN. Moyennes calculées sur les 17 matchs de chaque saison (42 417 en 2024-25, identique au chiffre de StadiumDB ; Wikipédia indique 43 029 pour 2025-26, l'écart vient de corrections entre sources).</p>
+<p>Affluences et capacités par club 2024-25 : <a href="https://stadiumdb.com/news/2025/06/france_attendance_at_ligue_1_stadiums_in_the_202425_season">StadiumDB</a>, cohérent avec le <a href="https://ligue1.com/fr/articles/l1_article_2576-saison-2024-2025-une-affluence-record-pour-une-saison-historique-l1">bilan de la LFP</a> (27 948 spectateurs de moyenne en Ligue 1). Calendrier 2026-27 : sportbusy.com, indicatif.</p>
+<p>Modèle : régression linéaire par moindres carrés (Python, NumPy), deux variables binaires, évaluée en validation croisée « leave-one-out ». Fourchette : 10e et 90e centiles des erreurs de cette validation.</p>
+</details>
+</main>
+
+<script>
+{
+const M=[{"saison": "2024-25", "date": "2024-08-24", "adversaire": "Angers", "score": "2-0", "affluence": 36906, "affiche": "non", "fin_saison": "non", "estimation_modele": 40970}, {"saison": "2024-25", "date": "2024-09-01", "adversaire": "Paris SG", "score": "1-3", "affluence": 45434, "affiche": "oui", "fin_saison": "non", "estimation_modele": 46330}, {"saison": "2024-25", "date": "2024-09-21", "adversaire": "Strasbourg", "score": "3-3", "affluence": 39516, "affiche": "non", "fin_saison": "non", "estimation_modele": 40840}, {"saison": "2024-25", "date": "2024-10-05", "adversaire": "Toulouse", "score": "2-1", "affluence": 36947, "affiche": "non", "fin_saison": "non", "estimation_modele": 40970}, {"saison": "2024-25", "date": "2024-11-01", "adversaire": "Lyon", "score": "1-1", "affluence": 45084, "affiche": "oui", "fin_saison": "non", "estimation_modele": 46380}, {"saison": "2024-25", "date": "2024-11-24", "adversaire": "Rennes", "score": "1-0", "affluence": 46019, "affiche": "non", "fin_saison": "non", "estimation_modele": 40540}, {"saison": "2024-25", "date": "2024-12-06", "adversaire": "Brest", "score": "3-1", "affluence": 38128, "affiche": "non", "fin_saison": "non", "estimation_modele": 40910}, {"saison": "2024-25", "date": "2025-01-04", "adversaire": "Nantes", "score": "1-1", "affluence": 41635, "affiche": "non", "fin_saison": "non", "estimation_modele": 40740}, {"saison": "2024-25", "date": "2025-01-17", "adversaire": "Nice", "score": "2-1", "affluence": 38325, "affiche": "non", "fin_saison": "non", "estimation_modele": 40900}, {"saison": "2024-25", "date": "2025-02-01", "adversaire": "Saint-Étienne", "score": "4-1", "affluence": 38924, "affiche": "non", "fin_saison": "non", "estimation_modele": 40870}, {"saison": "2024-25", "date": "2025-02-08", "adversaire": "Le Havre", "score": "1-2", "affluence": 39515, "affiche": "non", "fin_saison": "non", "estimation_modele": 40840}, {"saison": "2024-25", "date": "2025-02-22", "adversaire": "Monaco", "score": "2-1", "affluence": 44177, "affiche": "non", "fin_saison": "non", "estimation_modele": 40620}, {"saison": "2024-25", "date": "2025-03-08", "adversaire": "Montpellier", "score": "1-0", "affluence": 42467, "affiche": "non", "fin_saison": "non", "estimation_modele": 40700}, {"saison": "2024-25", "date": "2025-03-30", "adversaire": "Lens", "score": "1-0", "affluence": 48197, "affiche": "oui", "fin_saison": "non", "estimation_modele": 45890}, {"saison": "2024-25", "date": "2025-04-20", "adversaire": "Auxerre", "score": "3-1", "affluence": 45929, "affiche": "non", "fin_saison": "oui", "estimation_modele": 43830}, {"saison": "2024-25", "date": "2025-05-04", "adversaire": "Marseille", "score": "1-1", "affluence": 48284, "affiche": "oui", "fin_saison": "oui", "estimation_modele": 49960}, {"saison": "2024-25", "date": "2025-05-17", "adversaire": "Reims", "score": "2-1", "affluence": 45599, "affiche": "non", "fin_saison": "oui", "estimation_modele": 43890}, {"saison": "2025-26", "date": "2025-08-24", "adversaire": "Monaco", "score": "1-0", "affluence": 43549, "affiche": "non", "fin_saison": "non", "estimation_modele": 40650}, {"saison": "2025-26", "date": "2025-09-14", "adversaire": "Toulouse", "score": "2-1", "affluence": 42576, "affiche": "non", "fin_saison": "non", "estimation_modele": 40700}, {"saison": "2025-26", "date": "2025-09-28", "adversaire": "Lyon", "score": "0-1", "affluence": 45287, "affiche": "oui", "fin_saison": "non", "estimation_modele": 46350}, {"saison": "2025-26", "date": "2025-10-05", "adversaire": "Paris SG", "score": "1-1", "affluence": 47355, "affiche": "oui", "fin_saison": "non", "estimation_modele": 46020}, {"saison": "2025-26", "date": "2025-10-26", "adversaire": "Metz", "score": "6-1", "affluence": 42089, "affiche": "non", "fin_saison": "non", "estimation_modele": 40720}, {"saison": "2025-26", "date": "2025-11-02", "adversaire": "Angers", "score": "1-0", "affluence": 38802, "affiche": "non", "fin_saison": "non", "estimation_modele": 40880}, {"saison": "2025-26", "date": "2025-11-23", "adversaire": "Paris FC", "score": "4-2", "affluence": 39053, "affiche": "non", "fin_saison": "non", "estimation_modele": 40870}, {"saison": "2025-26", "date": "2025-12-05", "adversaire": "Marseille", "score": "1-0", "affluence": 48258, "affiche": "oui", "fin_saison": "non", "estimation_modele": 45880}, {"saison": "2025-26", "date": "2026-01-03", "adversaire": "Rennes", "score": "0-2", "affluence": 41527, "affiche": "non", "fin_saison": "non", "estimation_modele": 40750}, {"saison": "2025-26", "date": "2026-01-25", "adversaire": "Strasbourg", "score": "1-4", "affluence": 38551, "affiche": "non", "fin_saison": "non", "estimation_modele": 40890}, {"saison": "2025-26", "date": "2026-02-14", "adversaire": "Brest", "score": "1-1", "affluence": 44145, "affiche": "non", "fin_saison": "non", "estimation_modele": 40630}, {"saison": "2025-26", "date": "2026-03-01", "adversaire": "Nantes", "score": "1-0", "affluence": 39161, "affiche": "non", "fin_saison": "non", "estimation_modele": 40860}, {"saison": "2025-26", "date": "2026-03-08", "adversaire": "Lorient", "score": "1-1", "affluence": 42082, "affiche": "non", "fin_saison": "non", "estimation_modele": 40720}, {"saison": "2025-26", "date": "2026-04-04", "adversaire": "Lens", "score": "3-0", "affluence": 48491, "affiche": "oui", "fin_saison": "oui", "estimation_modele": 49900}, {"saison": "2025-26", "date": "2026-04-18", "adversaire": "Nice", "score": "0-0", "affluence": 40159, "affiche": "non", "fin_saison": "oui", "estimation_modele": 44900}, {"saison": "2025-26", "date": "2026-05-03", "adversaire": "Le Havre", "score": "1-1", "affluence": 44378, "affiche": "non", "fin_saison": "oui", "estimation_modele": 44120}, {"saison": "2025-26", "date": "2026-05-17", "adversaire": "Auxerre", "score": "0-2", "affluence": 47097, "affiche": "non", "fin_saison": "oui", "estimation_modele": 43610}], L=[{"c": "Marseille", "v": 63683, "p": 94.5}, {"c": "Lyon", "v": 50621, "p": 85.5}, {"c": "Paris SG", "v": 47676, "p": 98.1}, {"c": "Lille (LOSC)", "v": 42417, "p": 84.5}, {"c": "Lens", "v": 37936, "p": 99.2}, {"c": "Nantes", "v": 30269, "p": 85.7}, {"c": "Saint-Étienne", "v": 30170, "p": 71.9}, {"c": "Rennes", "v": 27375, "p": 91.9}, {"c": "Toulouse", "v": 26251, "p": 79.2}, {"c": "Nice", "v": 24299, "p": 67.2}, {"c": "Le Havre", "v": 20218, "p": 80.3}, {"c": "Strasbourg", "v": 19378, "p": 96.9}, {"c": "Auxerre", "v": 16634, "p": 90.2}, {"c": "Reims", "v": 15638, "p": 76.2}, {"c": "Brest", "v": 14474, "p": 95.1}, {"c": "Montpellier", "v": 13491, "p": 61.3}, {"c": "Angers", "v": 13147, "p": 66.4}, {"c": "Monaco", "v": 9360, "p": 50.5}], CAP=50186, AFF=new Set(['Paris SG','Marseille','Lyon','Lens']);
+const fmt=n=>n.toLocaleString('fr-FR');
+const dt=s=>s.split('-').reverse().join('/');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+document.getElementById('bars').innerHTML=L.map(r=>`<div class="bar${r.c.startsWith('Lille')?' me':''}"><span>${esc(r.c)}</span><div class="t"><i style="width:${(r.v/L[0].v*72).toFixed(1)}%"></i><em style="left:${(r.v/L[0].v*72).toFixed(1)}%">${fmt(r.v)}&nbsp;·&nbsp;${String(r.p).replace('.',',')} %</em></div></div>`).join('');
+const svg=document.getElementById('s1'), tip=document.getElementById('tip'), box=document.getElementById('c1');
+const seasons=[...new Set(M.map(m=>m.saison))];
+function draw(){
+  const W=svg.clientWidth||700, H=320, ml=40, mr=6, mt=14, mb=34, gap=1.5;
+  const pos=M.map((m,i)=>i+seasons.indexOf(m.saison)*gap), n=M.length+gap*(seasons.length-1);
+  const x=i=>ml+(i+0.5)*(W-ml-mr)/n, step=(W-ml-mr)/n, bw=Math.max(2,step*0.7);
+  const y0=30000,y1=52000, y=v=>mt+(H-mt-mb)*(1-(v-y0)/(y1-y0));
+  let s='';
+  for(let v=30000;v<=50000;v+=5000) s+=`<line x1="${ml}" x2="${W-mr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${ml-6}" y="${y(v)+4}" text-anchor="end">${v/1000} k</text>`;
+  M.forEach((m,i)=>{const a=AFF.has(m.adversaire);s+=`<rect x="${x(pos[i])-bw/2}" width="${bw}" y="${y(m.affluence)}" height="${y(y0)-y(m.affluence)}" rx="1.5" fill="${a?'var(--red)':'var(--soft)'}"/>`;});
+  M.forEach((m,i)=>{s+=`<circle cx="${x(pos[i])}" cy="${y(m.estimation_modele)}" r="${Math.min(3.5,bw/2.4)}" fill="var(--ink)"/>`;});
+  s+=`<line x1="${ml}" x2="${W-mr}" y1="${y(CAP)}" y2="${y(CAP)}" stroke="var(--mut)" stroke-dasharray="5 4" stroke-width="1.5"/><text x="${W-mr}" y="${y(CAP)-6}" text-anchor="end">Capacité ${fmt(CAP)}</text>`;
+  seasons.forEach(se=>{const idx=M.map((m,i)=>m.saison===se?i:-1).filter(i=>i>=0);s+=`<text x="${(x(pos[idx[0]])+x(pos[idx[idx.length-1]]))/2}" y="${H-10}" text-anchor="middle">Saison ${se}</text>`;});
+  M.forEach((m,i)=>{s+=`<rect data-i="${i}" x="${x(pos[i])-step/2}" width="${step}" y="${mt}" height="${H-mt-mb}" fill="transparent"/>`;});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=s;
+}
+svg.addEventListener('pointermove',e=>{
+  const i=e.target.dataset&&e.target.dataset.i; if(i===undefined){tip.style.display='none';return;}
+  const m=M[+i];
+  tip.innerHTML=`<b>LOSC – ${esc(m.adversaire)} (${esc(m.score)})</b><br>${dt(m.date)}<br>Affluence : ${fmt(m.affluence)}<br>Estimation du modèle : ${fmt(m.estimation_modele)}`;
+  tip.style.display='block';
+  const r=box.getBoundingClientRect(), px=e.clientX-r.left, tw=tip.offsetWidth;
+  tip.style.left=Math.max(0,Math.min(r.width-tw,px-tw/2))+'px'; tip.style.top='-8px';
+});
+svg.addEventListener('pointerleave',()=>tip.style.display='none');
+const ro=new ResizeObserver(draw); ro.observe(svg); draw();
+}
+</script>
+</body></html>
