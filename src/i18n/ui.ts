@@ -101,6 +101,13 @@ const fr = {
     educationDates: '2020 – 2023',
     educationTitle: 'Formation initiale',
     education: ['Licence pro Développement d’applications Web et Mobile · UPHF · 2022-23', 'DUT Informatique · IUT A Lille · 2020-22'],
+    languagesTitle: 'Langues',
+    languages: [
+      { name: 'Français', level: 'langue maternelle' },
+      { name: 'Anglais', level: 'C1' },
+      { name: 'Russe', level: 'B2' },
+      { name: 'Italien', level: 'B1' }
+    ],
     interestsTitle: 'Hors écran',
     interests: 'Basket, tennis, MMA, grappling, échecs, et Dostoïevski en VO. Plusieurs de mes projets sont nés de ces passions : MMAUniverse, TennisTrackin, DailyLingua.'
   },
@@ -224,6 +231,13 @@ const en: typeof fr = {
     educationDates: '2020 – 2023',
     educationTitle: 'Earlier education',
     education: ['Professional bachelor’s in web and mobile app development · UPHF · 2022-23', 'Two-year computer science degree (DUT) · IUT A Lille · 2020-22'],
+    languagesTitle: 'Languages',
+    languages: [
+      { name: 'French', level: 'native' },
+      { name: 'English', level: 'C1' },
+      { name: 'Russian', level: 'B2' },
+      { name: 'Italian', level: 'B1' }
+    ],
     interestsTitle: 'Off screen',
     interests: 'Basketball, tennis, MMA, grappling, chess, and Dostoevsky in the original Russian. Several of my projects grew out of these: MMAUniverse, TennisTrackin, DailyLingua.'
   },
@@ -347,6 +361,13 @@ const ru: typeof fr = {
     educationDates: '2020 – 2023',
     educationTitle: 'Базовое образование',
     education: ['Профессиональный бакалавриат по разработке веб- и мобильных приложений · UPHF · 2022-23', 'Двухлетний технический диплом по информатике (DUT) · IUT A Lille · 2020-22'],
+    languagesTitle: 'Языки',
+    languages: [
+      { name: 'Французский', level: 'родной' },
+      { name: 'Английский', level: 'C1' },
+      { name: 'Русский', level: 'B2' },
+      { name: 'Итальянский', level: 'B1' }
+    ],
     interestsTitle: 'Вне экрана',
     interests: 'Баскетбол, теннис, MMA, грэпплинг, шахматы и Достоевский в оригинале. Несколько моих проектов выросли из этих увлечений: MMAUniverse, TennisTrackin, DailyLingua.'
   },
@@ -470,6 +491,13 @@ const it: typeof fr = {
     educationDates: '2020 – 2023',
     educationTitle: 'Formazione iniziale',
     education: ['Laurea professionalizzante in sviluppo di applicazioni web e mobile · UPHF · 2022-23', 'Diploma universitario biennale in informatica (DUT) · IUT A Lille · 2020-22'],
+    languagesTitle: 'Lingue',
+    languages: [
+      { name: 'Francese', level: 'madrelingua' },
+      { name: 'Inglese', level: 'C1' },
+      { name: 'Russo', level: 'B2' },
+      { name: 'Italiano', level: 'B1' }
+    ],
     interestsTitle: 'Lontano dallo schermo',
     interests: 'Basket, tennis, MMA, grappling, scacchi e Dostoevskij in lingua originale. Diversi miei progetti sono nati da queste passioni: MMAUniverse, TennisTrackin, DailyLingua.'
   },
