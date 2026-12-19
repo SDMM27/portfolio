@@ -8,7 +8,7 @@ import { initMotion } from './motion';
 export function init(konamiMessage: string): void {
   initThemeToggle();
   try {
-    initMotion(document.documentElement.lang === 'fr' ? 'Voir' : 'View'); // avant initReveal : pose le repli .reveal
+    initMotion(document.documentElement.dataset.viewLabel || 'View'); // avant initReveal : pose le repli .reveal
   } catch (e) {
     console.error(e); // ne jamais bloquer les apparitions ni le menu
   }

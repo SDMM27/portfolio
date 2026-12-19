@@ -7,22 +7,24 @@ import { alpha, mono, mountCanvas, roundRect, type DemoState } from "./runtime";
 
 type LonLat = [number, number];
 
-const CITIES: { fr: string; en: string; at: LonLat }[] = [
-  { fr: "Tokyo", en: "Tokyo", at: [139.69, 35.69] },
-  { fr: "Rio de Janeiro", en: "Rio de Janeiro", at: [-43.2, -22.9] },
-  { fr: "Le Caire", en: "Cairo", at: [31.24, 30.04] },
-  { fr: "Sydney", en: "Sydney", at: [151.21, -33.87] },
-  { fr: "Reykjavik", en: "Reykjavik", at: [-21.9, 64.15] },
-  { fr: "New York", en: "New York", at: [-74.0, 40.71] },
-  { fr: "Nairobi", en: "Nairobi", at: [36.82, -1.29] },
-  { fr: "Paris", en: "Paris", at: [2.35, 48.86] },
-  { fr: "Lima", en: "Lima", at: [-77.04, -12.05] },
-  { fr: "Bombay", en: "Mumbai", at: [72.88, 19.08] },
+const CITIES: { fr: string; en: string; ru: string; it: string; at: LonLat }[] = [
+  { fr: "Tokyo", en: "Tokyo", ru: "Токио", it: "Tokyo", at: [139.69, 35.69] },
+  { fr: "Rio de Janeiro", en: "Rio de Janeiro", ru: "Рио-де-Жанейро", it: "Rio de Janeiro", at: [-43.2, -22.9] },
+  { fr: "Le Caire", en: "Cairo", ru: "Каир", it: "Il Cairo", at: [31.24, 30.04] },
+  { fr: "Sydney", en: "Sydney", ru: "Сидней", it: "Sydney", at: [151.21, -33.87] },
+  { fr: "Reykjavik", en: "Reykjavik", ru: "Рейкьявик", it: "Reykjavík", at: [-21.9, 64.15] },
+  { fr: "New York", en: "New York", ru: "Нью-Йорк", it: "New York", at: [-74.0, 40.71] },
+  { fr: "Nairobi", en: "Nairobi", ru: "Найроби", it: "Nairobi", at: [36.82, -1.29] },
+  { fr: "Paris", en: "Paris", ru: "Париж", it: "Parigi", at: [2.35, 48.86] },
+  { fr: "Lima", en: "Lima", ru: "Лима", it: "Lima", at: [-77.04, -12.05] },
+  { fr: "Bombay", en: "Mumbai", ru: "Мумбаи", it: "Mumbai", at: [72.88, 19.08] },
 ];
 
 const T = {
   fr: { find: "Trouve", score: "Score", hint: "glisse pour tourner", found: "Trouvé" },
   en: { find: "Find", score: "Score", hint: "drag to spin", found: "Found" },
+  ru: { find: "Найди", score: "Счёт", hint: "потяни, чтобы вращать", found: "Найдено" },
+  it: { find: "Trova", score: "Punti", hint: "trascina per ruotare", found: "Trovato" },
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -236,7 +238,8 @@ export function mount(el: HTMLElement) {
 
         const t = T[st.lang];
         const name = CITIES[target][st.lang];
-        chip(ok ? `✓ ${t.found} : ${name}` : `${t.find} : ${name}`, 14, 14, ok ? "#fff" : c.ink, ok ? c.live : alpha(c.surface, 0.92), "left");
+        const sep = st.lang === "fr" ? " : " : ": ";
+        chip(ok ? `✓ ${t.found}${sep}${name}` : `${t.find}${sep}${name}`, 14, 14, ok ? "#fff" : c.ink, ok ? c.live : alpha(c.surface, 0.92), "left");
         chip(`${t.score} ${score}`, w - 14, 14, c.accent, alpha(c.surface, 0.92), "right");
         if (!interacted) {
           ctx.font = mono(11, 500);

@@ -1,5 +1,5 @@
 ---
-// Racine : redirection vers /fr, ou /en selon la langue du navigateur (script), /fr en repli.
+// Racine : redirection vers /fr, /en, /ru ou /it selon la langue du navigateur (script), /fr en repli.
 ---
 <!doctype html>
 <html lang="fr">
@@ -15,13 +15,12 @@
       var target = '/fr/';
       for (var i = 0; i < langs.length; i++) {
         var l = String(langs[i]).toLowerCase().slice(0, 2);
-        if (l === 'fr') break;
-        if (l === 'en') { target = '/en/'; break; }
+        if (l === 'fr' || l === 'en' || l === 'ru' || l === 'it') { target = '/' + l + '/'; break; }
       }
       location.replace(target);
     </script>
   </head>
   <body>
-    <p><a href="/fr/">Français</a> · <a href="/en/">English</a></p>
+    <p><a href="/fr/">Français</a> · <a href="/en/">English</a> · <a href="/ru/">Русский</a> · <a href="/it/">Italiano</a></p>
   </body>
 </html>

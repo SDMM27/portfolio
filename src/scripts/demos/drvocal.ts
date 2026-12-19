@@ -15,10 +15,27 @@ const SCRIPT = {
     ["“Dr Vocal… note: buy batteries”", "📝 Note saved · notes/2026-11-10.txt"],
     ["“Dr Vocal… turn it down”", "▶ Spotify · volume 40%"],
   ],
+  ru: [
+    ["«Dr Vocal… включи Daft Punk»", "▶ Spotify · играет: Daft Punk"],
+    ["«Dr Vocal… зайди в канал Raid»", "🔊 Discord · голосовой канал: Raid"],
+    ["«Dr Vocal… заметка: купить батарейки»", "📝 Заметка сохранена · notes/2026-11-10.txt"],
+    ["«Dr Vocal… сделай потише»", "▶ Spotify · громкость 40 %"],
+  ],
+  it: [
+    ["«Dr Vocal… metti i Daft Punk»", "▶ Spotify · in riproduzione: Daft Punk"],
+    ["«Dr Vocal… entra nel canale Raid»", "🔊 Discord · canale vocale: Raid"],
+    ["«Dr Vocal… nota: ricomprare le pile»", "📝 Nota salvata · notes/2026-11-10.txt"],
+    ["«Dr Vocal… abbassa il volume»", "▶ Spotify · volume 40%"],
+  ],
 };
 
 const STAGES = ["wake word", "VAD", "whisper", "intent", "action"];
-const LOCAL = { fr: "100 % local · aucune donnée envoyée", en: "100% local · nothing leaves the PC" };
+const LOCAL = {
+  fr: "100 % local · aucune donnée envoyée",
+  en: "100% local · nothing leaves the PC",
+  ru: "100 % локально · данные не покидают ПК",
+  it: "100% locale · nessun dato inviato",
+};
 
 // Phase timeline (seconds): idle → wake → listen → think → act.
 const PHASES: [string, number][] = [

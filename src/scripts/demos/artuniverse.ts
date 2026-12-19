@@ -5,6 +5,8 @@ import { alpha, mono, mountCanvas, roundRect, type DemoState } from "./runtime";
 const T = {
   fr: { scanning: "Analyse de l'œuvre…", match: "Œuvre reconnue", similar: "Œuvres proches", vec: "embedding · 512 d" },
   en: { scanning: "Analysing artwork…", match: "Artwork recognized", similar: "Similar works", vec: "embedding · 512 d" },
+  ru: { scanning: "Анализ картины…", match: "Картина распознана", similar: "Похожие работы", vec: "эмбеддинг · 512 d" },
+  it: { scanning: "Analisi dell'opera…", match: "Opera riconosciuta", similar: "Opere simili", vec: "embedding · 512 d" },
 };
 
 const PALETTES = [

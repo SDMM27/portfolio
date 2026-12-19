@@ -1,0 +1,20 @@
+---
+import type { GetStaticPaths } from 'astro';
+import CaseStudy from '../../../components/CaseStudy.astro';
+import { getProjects } from '../../../lib/projects';
+import { languages, segments, type Lang } from '../../../i18n/ui';
+
+// Le segment de la section projets dépend de la langue (projets, projects, proekty, progetti) : voir segments dans src/i18n/ui.ts.
+export const getStaticPaths = (async () => {
+  const paths = await Promise.all(
+    languages.map(async (lang) =>
+      (await getProjects(lang)).map((p) => ({ params: { lang, section: segments.projects[lang], slug: p.slug } }))
+    )
+  );
+  return paths.flat();
+}) satisfies GetStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+const { slug } = Astro.params;
+---
+<CaseStudy lang={lang} slug={slug!} />

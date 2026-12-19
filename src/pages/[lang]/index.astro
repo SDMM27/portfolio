@@ -9,6 +9,7 @@ import Chips from '../../components/Chips.astro';
 import { languages, useUi, homeUrl, stackData, type Lang } from '../../i18n/ui';
 import { getProjects } from '../../lib/projects';
 import { site } from '../../data/site';
+import { alternatesFor } from '../../lib/seo';
 
 export const getStaticPaths = (() => languages.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
 
@@ -17,7 +18,7 @@ const t = useUi(lang);
 const projects = await getProjects(lang);
 const featured = projects.filter((p) => p.data.featured);
 const others = projects.filter((p) => !p.data.featured);
-const alternates = { fr: homeUrl('fr'), en: homeUrl('en') };
+const alternates = alternatesFor(homeUrl);
 const groups = (['ml', 'web', 'mobile', 'data'] as const).map((k) => ({ key: k, label: t.stackGroups[k], items: stackData[k] }));
 const contacts = [
   { label: t.contact.github, value: `github.com/${site.handle}`, href: site.github },
@@ -102,7 +103,7 @@ const contacts = [
             <ul class="res mt-3 grid max-w-prose gap-2">
               {job.results.map((r) => (
                 <li>
-                  {r.client && <strong>{r.client}{lang === 'fr' ? ' : ' : ': '}</strong>}{r.text}{' '}
+                  {r.client && <strong>{r.client}{t.clientSep}</strong>}{r.text}{' '}
                   <span class="font-mono text-xs text-accent-2">{r.tags}</span>
                 </li>
               ))}
