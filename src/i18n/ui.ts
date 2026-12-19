@@ -105,7 +105,7 @@ const fr = {
     languages: [
       { name: 'Français', level: 'langue maternelle' },
       { name: 'Anglais', level: 'C1' },
-      { name: 'Russe', level: 'B2' },
+      { name: 'Russe', level: 'B2+' },
       { name: 'Italien', level: 'B1' }
     ],
     interestsTitle: 'Hors écran',
@@ -235,7 +235,7 @@ const en: typeof fr = {
     languages: [
       { name: 'French', level: 'native' },
       { name: 'English', level: 'C1' },
-      { name: 'Russian', level: 'B2' },
+      { name: 'Russian', level: 'B2+' },
       { name: 'Italian', level: 'B1' }
     ],
     interestsTitle: 'Off screen',
@@ -365,7 +365,7 @@ const ru: typeof fr = {
     languages: [
       { name: 'Французский', level: 'родной' },
       { name: 'Английский', level: 'C1' },
-      { name: 'Русский', level: 'B2' },
+      { name: 'Русский', level: 'B2+' },
       { name: 'Итальянский', level: 'B1' }
     ],
     interestsTitle: 'Вне экрана',
@@ -495,7 +495,7 @@ const it: typeof fr = {
     languages: [
       { name: 'Francese', level: 'madrelingua' },
       { name: 'Inglese', level: 'C1' },
-      { name: 'Russo', level: 'B2' },
+      { name: 'Russo', level: 'B2+' },
       { name: 'Italiano', level: 'B1' }
     ],
     interestsTitle: 'Lontano dallo schermo',
