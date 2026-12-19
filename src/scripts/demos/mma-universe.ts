@@ -5,6 +5,8 @@ import { alpha, display, mono, mountCanvas, roundRect } from "./runtime";
 const T = {
   fr: { title: "Simulateur FightScore", a: "Combattant A", b: "Combattant B", win: "victoire", hint: "survole pour simuler" },
   en: { title: "FightScore simulator", a: "Fighter A", b: "Fighter B", win: "win", hint: "hover to simulate" },
+  ru: { title: "Симулятор FightScore", a: "Боец A", b: "Боец B", win: "победа", hint: "наведи, чтобы смоделировать" },
+  it: { title: "Simulatore FightScore", a: "Lottatore A", b: "Lottatore B", win: "vittoria", hint: "passa sopra per simulare" },
 };
 
 const MIN = 1350;

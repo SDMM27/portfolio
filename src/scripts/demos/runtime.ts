@@ -34,8 +34,10 @@ export interface DemoState {
   colors: Palette;
   reduced: boolean;
   time: number;
-  lang: "fr" | "en";
+  lang: DemoLang;
 }
+
+export type DemoLang = "fr" | "en" | "ru" | "it";
 
 export interface DemoHooks {
   frame(s: DemoState, dt: number): void;
@@ -82,14 +84,18 @@ export function alpha(color: string, a: number): string {
 export const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export const pageLang = (): "fr" | "en" =>
-  document.documentElement.lang.toLowerCase().startsWith("en") ? "en" : "fr";
+const DEMO_LANGS: DemoLang[] = ["fr", "en", "ru", "it"];
+
+export const pageLang = (): DemoLang => {
+  const l = document.documentElement.lang.toLowerCase().slice(0, 2) as DemoLang;
+  return DEMO_LANGS.includes(l) ? l : "fr";
+};
 
 export const mono = (size: number, weight = 500) =>
   `${weight} ${size}px "JetBrains Mono", ui-monospace, monospace`;
 
 export const display = (size: number, weight = 800) =>
-  `${weight} ${size}px "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif`;
+  `${weight} ${size}px "Bricolage Grotesque", "Onest", ui-sans-serif, system-ui, sans-serif`;
 
 export function roundRect(
   ctx: CanvasRenderingContext2D,

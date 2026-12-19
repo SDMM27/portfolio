@@ -7,6 +7,7 @@ import WipPanel from './WipPanel.astro';
 import Chips from './Chips.astro';
 import { useUi, homeUrl, projectUrl, type Lang } from '../i18n/ui';
 import { getProjects, demoSlugs } from '../lib/projects';
+import { alternatesFor } from '../lib/seo';
 
 interface Props { lang: Lang; slug: string }
 const { lang, slug } = Astro.props;
@@ -19,7 +20,7 @@ const { data } = project;
 const { Content } = await render(project);
 const prev = projects[(idx - 1 + projects.length) % projects.length];
 const next = projects[(idx + 1) % projects.length];
-const alternates = { fr: projectUrl('fr', slug), en: projectUrl('en', slug) };
+const alternates = alternatesFor((l) => projectUrl(l, slug));
 const hasDemo = demoSlugs.includes(slug);
 ---
 <Base lang={lang} title={`${data.title} — ${t.project.caseTitle} · Sacha Don`} description={data.tagline} alternates={alternates} type="article">

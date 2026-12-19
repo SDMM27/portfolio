@@ -21,6 +21,8 @@ const WORDS: [string, string][] = [
 const T = {
   fr: { mission: "Mission du jour", streak: "jours d'affilée" },
   en: { mission: "Daily mission", streak: "day streak" },
+  ru: { mission: "Задание дня", streak: "дней подряд" },
+  it: { mission: "Missione del giorno", streak: "giorni di fila" },
 };
 
 const SCRAMBLE = 0.55;

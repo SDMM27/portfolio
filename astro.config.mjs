@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://sacha-don.vercel.app',
   i18n: {
-    locales: ['fr', 'en'],
+    locales: ['fr', 'en', 'ru', 'it'],
     defaultLocale: 'fr',
     routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false }
   },

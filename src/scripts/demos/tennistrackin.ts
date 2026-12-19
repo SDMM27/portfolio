@@ -5,6 +5,8 @@ import { alpha, mono, mountCanvas, roundRect, type DemoState } from "./runtime";
 const T = {
   fr: { rally: "échange", shots: "coups", bounces: "rebonds" },
   en: { rally: "rally", shots: "shots", bounces: "bounces" },
+  ru: { rally: "розыгрыш", shots: "удары", bounces: "отскоки" },
+  it: { rally: "scambio", shots: "colpi", bounces: "rimbalzi" },
 };
 
 const SHOT = 1.15;

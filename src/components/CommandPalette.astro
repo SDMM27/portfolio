@@ -1,5 +1,5 @@
 ---
-import { useUi, homeUrl, projectUrl, type Lang } from '../i18n/ui';
+import { useUi, homeUrl, projectUrl, languages, languageNames, type Lang } from '../i18n/ui';
 import { getProjects } from '../lib/projects';
 import { site } from '../data/site';
 import type { Alternates } from '../lib/seo';
@@ -7,7 +7,6 @@ import type { Alternates } from '../lib/seo';
 interface Props { lang: Lang; alternates: Alternates }
 const { lang, alternates } = Astro.props;
 const t = useUi(lang);
-const otherLang: Lang = lang === 'fr' ? 'en' : 'fr';
 const projects = await getProjects(lang);
 
 const items = [
@@ -17,7 +16,9 @@ const items = [
   ...projects.map((p) => ({
     group: 'projects', label: p.data.title, hint: p.data.tagline, href: projectUrl(lang, p.slug), keywords: p.data.stack.join(' ')
   })),
-  { group: 'actions', label: t.palette.switchLang, href: alternates[otherLang], keywords: 'language langue fr en' },
+  ...languages.filter((l) => l !== lang).map((l) => ({
+    group: 'actions', label: `${t.palette.switchLang}${t.clientSep}${languageNames[l]}`, href: alternates[l], keywords: `language langue язык lingua ${l}`
+  })),
   { group: 'actions', label: t.palette.toggleTheme, action: 'theme', keywords: 'theme dark light sombre clair' },
   { group: 'actions', label: t.palette.openGithub, href: site.github, external: true, keywords: 'github code' }
 ];
